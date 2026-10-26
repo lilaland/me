@@ -32,6 +32,11 @@ export const photoFolders = [
 ]
 ```
 
+## Other projects in this repo
+
+- `vinyl/` — self-hosted vinyl catalog with Discogs sync (Python/FastAPI). See `vinyl/README.md`.
+  It has its own tests and CI (`.github/workflows/vinyl.yml`) and is not part of the site build.
+
 ## Deploy
 
 Deploys automatically on push to `main` via GitHub Actions (`.github/workflows/deploy.yml`).

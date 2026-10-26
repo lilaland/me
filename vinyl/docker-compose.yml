@@ -1,0 +1,46 @@
+# Single-box deployment on the Mac Studio. The VLM is NOT here: it runs natively
+# (host/mlx/) because containers on macOS have no Metal access.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: vinyl
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vinyl}
+      POSTGRES_DB: vinyl
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432" # psql / alembic from the host only
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vinyl -d vinyl"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      VINYL_DATABASE_URL: postgresql+psycopg://vinyl:${POSTGRES_PASSWORD:-vinyl}@db:5432/vinyl
+      VINYL_VLM_BASE_URL: http://host.docker.internal:${VINYL_VLM_PORT:-8080}
+      VINYL_VLM_MODEL: ${VINYL_VLM_MODEL:-mlx-community/Qwen2.5-VL-7B-Instruct-4bit}
+      VINYL_DATA_DIR: /data
+      VINYL_TOKEN_ENCRYPTION_KEY: ${VINYL_TOKEN_ENCRYPTION_KEY:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # already resolves on Docker Desktop; needed on Linux
+    volumes:
+      - data:/data
+    ports:
+      - "127.0.0.1:8000:8000" # put TLS (Caddy/Tailscale) in front; the PWA camera needs HTTPS
+    command: sh -c "alembic upgrade head && uvicorn vinyl.app:app --host 0.0.0.0 --port 8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  pgdata:
+  data:
