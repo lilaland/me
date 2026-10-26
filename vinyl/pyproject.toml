@@ -16,6 +16,8 @@ dependencies = [
     "numpy>=1.26",
     "opencv-python-headless>=4.10",
     "pillow>=10.3",
+    "authlib>=1.9.1",
+    "rapidfuzz>=3.14.6",
 ]
 
 [dependency-groups]

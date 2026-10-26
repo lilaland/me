@@ -21,9 +21,25 @@ For the benchmark, run the server by hand instead so switching models is a resta
 VINYL_VLM_MODEL=mlx-community/Qwen2.5-VL-7B-Instruct-4bit host/mlx/serve_vlm.sh
 ```
 
-Memory: 36 GB unified, budget ~24 GB for the model. 7B and 32B at 4-bit do not fit
-together; run one at a time. If the server was started without `--model` it loads
-whichever model a request names, so `POST /unload` between models.
+## Memory budget
+
+Unified memory is shared with macOS, Docker Desktop's VM and Postgres. Set Docker
+Desktop's memory limit low (Settings → Resources, ~3 GB is plenty for Postgres + the
+API); its default can be half the machine.
+
+| machine | usable for the model | fits | does not fit |
+|---|---|---|---|
+| MacBook Pro 24 GB | ~10–12 GB | Qwen2.5-VL 3B 4-bit (~3 GB), **7B 4-bit (~6 GB)**, 7B 8-bit (~9–10 GB) | 32B at any quantization (18 GB+ at 4-bit; macOS caps GPU-wired memory at ~75% of RAM) |
+| Mac Studio 36 GB | ~24 GB | all of the above, 32B 4-bit (~18 GB) | 32B 8-bit |
+
+The default (`7B 4-bit`) is the same on both; only `VINYL_VLM_MODEL` changes when
+moving to the Studio. Expect a laptop to be 2–3x slower per crop than the Studio
+(memory bandwidth), roughly 3–6 s per 640 px crop at 7B 4-bit, so a 50-record photo is
+a few minutes. Keep it plugged in; sustained inference throttles on battery, and
+launchd agents stop when the lid closes unless sleep is disabled.
+
+Two models never fit at once; run one at a time. If the server was started without
+`--model` it loads whichever model a request names, so `POST /unload` between models.
 
 API: OpenAI-compatible `POST /v1/chat/completions` with `response_format` as a JSON
 schema and images as `data:` URLs; `GET /health`. The app's `MLXTranscriber`

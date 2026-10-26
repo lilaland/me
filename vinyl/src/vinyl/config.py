@@ -25,7 +25,11 @@ class Settings(BaseSettings):
     vlm_api_key: SecretStr | None = None  # only for HostedTranscriber
 
     # Discogs requires a unique User-Agent on every request (HANDOFF.md §4).
-    discogs_user_agent: str = "VinylCatalog/0.1 (+https://github.com/lilaland/me)"
+    discogs_user_agent: str = "VinylCatalog/0.1 (+https://github.com/lilaland/vinyl)"
+    # The app's OAuth 1.0a consumer credentials (register at discogs.com/settings/developers).
+    discogs_consumer_key: SecretStr | None = None
+    discogs_consumer_secret: SecretStr | None = None
+    discogs_oauth_callback_url: str = "http://localhost:8000/discogs/callback"
 
     # Key for encrypting Discogs OAuth tokens at rest. Lives here, never in the database.
     token_encryption_key: SecretStr | None = None

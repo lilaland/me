@@ -41,7 +41,9 @@ and the worst-lit ones. Commit the crops (~100 KB each) and the truth file.
 
 ## 4. Transcribe with each candidate model
 
-Start the server with one model at a time (see `host/mlx/README.md`), then:
+Start the server with one model at a time (see `host/mlx/README.md`). On the 24 GB
+MacBook Pro the comparison is 3B 4-bit vs 7B 4-bit vs 7B 8-bit (32B does not fit);
+on the 36 GB Studio add 32B 4-bit. Then:
 
 ```bash
 uv run bench/transcribe_golden.py --model mlx-community/Qwen2.5-VL-7B-Instruct-4bit \

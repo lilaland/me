@@ -14,7 +14,8 @@ Discogs. See `src/vinyl/provenance.py`.
 
 ```
 src/vinyl/            FastAPI app (/health), settings, SQLAlchemy models
-src/vinyl/pipeline/   segment -> rectify -> transcribe (-> match, phase 1)
+src/vinyl/pipeline/   segment -> rectify -> transcribe -> match
+src/vinyl/discogs/    API client: global rate limiter, OAuth 1.0a, collection + wantlist
 alembic/              migrations (0001: the §5 schema)
 bench/                golden set + benchmark harness; see bench/README.md
 host/mlx/             the native MLX-VLM service for the Mac (launchd)
@@ -29,6 +30,7 @@ brew install uv docker            # Docker Desktop
 cd vinyl && make dev && make test
 cp .env.example .env              # set POSTGRES_PASSWORD and VINYL_TOKEN_ENCRYPTION_KEY
 host/mlx/install_launchd.sh       # native VLM server on 127.0.0.1:8080 (downloads the model)
+                                  # 24 GB machine: cap Docker Desktop memory (~3 GB); see host/mlx/README.md
 make up                           # Postgres + API, migrations applied on start
 curl -s localhost:8000/health     # {"status":"ok","db":"ok","vlm":{"status":"ok","model":...}}
 ```
@@ -48,6 +50,10 @@ Done (HANDOFF.md §11 step 1 and the harness for steps 2–4):
 - transcriber with MLX / Ollama / hosted backends behind one Protocol, strict JSON
 - `bench/`: marking tool, golden-set builder, transcription runner, scorer with
   hallucination rate and regression gating, segmentation recall with overlays
+- Discogs client (search, release, OAuth dance, collection instances, custom fields,
+  wantlist) with one process-wide rate limiter, and the `DiscogsMatcher`
+  (catalog number → barcode → artist/title fallbacks), both tested against an
+  in-memory fake Discogs (`tests/fake_discogs.py`)
 
 Not done, needs the Mac and the two rug photos (see `bench/README.md`):
 
@@ -56,7 +62,8 @@ Not done, needs the Mac and the two rug photos (see `bench/README.md`):
 3. `bench/build_golden.py`, then hand-fill `ground_truth.jsonl` for ~50 crops
 4. benchmark Qwen2.5-VL 7B vs 32B (4-bit) with `bench/transcribe_golden.py` +
    `bench/score.py`; commit `results.json` as the baseline
-5. run the Discogs CORS probe from HANDOFF.md §4 and verify the §6.6 endpoints
+5. run the Discogs CORS probe from HANDOFF.md §4, and run `tests/fake_discogs.py`'s
+   shapes against the real API (see docs/DECISIONS.md for the two items still from memory)
 
 Segmentation on synthetic rug photos (50 records, five seeds; separation is the
 minimum centre distance in disc radii, so 1.15 means neighbours cover up to a
