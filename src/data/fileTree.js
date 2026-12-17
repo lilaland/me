@@ -1,6 +1,7 @@
 export const fileTree = [
   { name: 'README.md', path: 'README.md', type: 'file' },
   { name: 'experience', type: 'folder', children: [
+    { name: 'ramp.md', path: 'experience/ramp.md', type: 'file' },
     { name: 'lockchain.md', path: 'experience/lockchain.md', type: 'file' },
     { name: 'gatech.md', path: 'experience/internships/gatech.md', type: 'file' },
     { name: 'internships', type: 'folder', children: [
