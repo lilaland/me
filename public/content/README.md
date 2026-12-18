@@ -2,15 +2,19 @@
 
 # Lila Nicpon
 
-I'm a software engineer in New York City. I'm a Senior Software Engineer and Project Manager at Lockchain, a digital assets intelligence platform, where I've worked full-time since graduating from Georgia Tech in December 2024 with a BS in Computer Science. Outside work I build music and lighting projects (a few are below), play piano and ukulele, cook for friends, hike, and take photos.
+I'm a software engineer in New York City, on the Accounting team at Ramp. Before Ramp I was a Senior Software Engineer and Project Manager at Lockchain, a digital assets intelligence platform, where I worked full-time after graduating from Georgia Tech in December 2024 with a BS in Computer Science. Outside work I build music and lighting projects (a few are below), play piano and ukulele, cook for friends, hike, and take photos.
 
 ## Currently
 
-**Senior Software Engineer & Project Manager** at [Lockchain](https://lockchain.ai)
-- Running planning and delivery for a 6-person engineering org
-- Owner of event detection, Lockchain's second-largest product, which I'm rebuilding around LLM agents
+**Software Engineer, Accounting Experience** at [Ramp](https://ramp.com) · Accounting team
+
+## Previously
+
+**Senior Software Engineer & Project Manager** at [Lockchain](https://lockchain.ai) · November 2025 – November 2026
+- Ran planning and delivery for a 6-person engineering org
+- Owned event detection, Lockchain's second-largest product, and rebuilt it around LLM agents
 - Founding engineer on a prediction-market intelligence product
-- Hiring and mentoring interns and junior engineers
+- Hired and mentored interns and junior engineers
 
 [Read my resume (PDF)](/lila-nicpon-resume.pdf)
 
